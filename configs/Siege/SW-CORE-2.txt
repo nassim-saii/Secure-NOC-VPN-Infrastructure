@@ -1,0 +1,167 @@
+
+
+en
+conf t
+vlan 100
+name DMZ
+exit
+vlan 200
+name Managment
+exit
+vlan 201
+name InterCORE
+exit
+vlan 210
+name General
+exit
+vlan 220
+name HR-Dep
+exit
+vlan 230
+name IT-Dep
+exit
+end
+
+
+conf t
+hostname SW-CORE-2
+
+
+interface range g0/1-3
+switchport trunk  encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 200
+switchport trunk allowed vlan 100,200,201,210,220,230
+no shutdown
+
+interface range g1/0-2
+switchport trunk  encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 200
+switchport trunk allowed vlan 100,200,201,210,220,230
+no shutdown
+
+interface range g0/1-2
+channel-group 1 mode active
+exit
+interface port-channel 1
+switchport trunk  encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 200
+switchport trunk allowed vlan 100,200,201,210,220,230
+no shutdown
+exit
+end
+
+conf t
+ip dhcp excluded-address 172.16.3.1 172.16.3.10
+ip dhcp excluded-address 172.16.4.1 172.16.4.10
+ip dhcp excluded-address 172.16.5.1 172.16.5.10
+
+ip dhcp pool VLAN210
+network 172.16.3.0 255.255.255.0
+default-router 172.16.3.1
+exit
+
+ip dhcp pool VLAN220
+network 172.16.4.0 255.255.255.0
+default-router 172.16.4.1
+exit
+
+ip dhcp pool VLAN230
+network 172.16.5.0 255.255.255.0
+default-router 172.16.5.1
+exit
+end
+
+
+
+conf t
+
+interface vlan 100
+ip address 172.16.1.3 255.255.255.0
+standby 100 ip 172.16.1.1
+standby 100 priority 120
+standby 100 preempt
+no shutdown
+
+interface vlan 200
+ip address 172.16.2.3 255.255.255.0
+standby 200 ip 172.16.2.1
+standby 200 priority 120
+standby 200 preempt
+no shutdown
+
+interface vlan 210
+ip address 172.16.3.3 255.255.255.0
+standby 210 ip 172.16.3.1
+standby 210 priority 120
+standby 210 preempt
+no shutdown
+
+interface vlan 220
+ip address 172.16.4.3 255.255.255.0
+standby 220 ip 172.16.4.1
+standby 220 priority 120
+standby 220 preempt
+no shutdown
+
+interface vlan 230
+ip address 172.16.5.3 255.255.255.0
+standby 230 ip 172.16.5.1
+standby 230 priority 120
+standby 230 preempt
+no shutdown
+end
+
+conf t
+router ospf 1
+no passive-interface g0/0
+no passive-interface Vlan200
+no passive-interface Vlan201
+network 172.16.1.0 0.0.0.255 area 10
+network 172.16.2.0 0.0.0.255 area 10
+network 172.16.3.0 0.0.0.255 area 10
+network 172.16.4.0 0.0.0.255 area 10
+network 172.16.5.0 0.0.0.255 area 10
+passive-interface default
+end
+
+conf t
+ip route 0.0.0.0 0.0.0.0 172.16.2.11  
+ip route 0.0.0.0 0.0.0.0 172.16.2.22  
+end
+
+
+
+
+
+conf t
+snmp-server community TunTelec RO 
+snmp-server group Telecom v3 auth 
+snmp-server group MYGROUP v3 auth read v1default 
+snmp-server trap-source VLAN200 
+snmp-server enable traps 
+snmp-server enable traps SLA 
+snmp-server enable traps snmp linkdown linkup 
+snmp-server enable traps ospf cisco-specific state-change nssa-trans-change
+snmp-server enable traps syslog
+snmp-server host 172.16.2.50 version 3 auth Telecom
+snmp-server user Telecom MYGROUP v3 auth md5 NewPassphrase123
+
+
+
+conf t
+
+logging on 
+logging 172.16.2.50
+logging source-interface vlan200
+logging trap warning 
+
+
+end
+wr
+copy running-config startup-config
+
+
+

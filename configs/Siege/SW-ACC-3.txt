@@ -1,0 +1,83 @@
+
+
+
+en
+conf t
+vlan 100
+name DMZ
+exit
+vlan 200
+name Managment
+exit
+vlan 210
+name General
+exit
+vlan 220
+name HR-Dep
+exit
+vlan 230
+name IT-Dep
+exit
+end
+
+
+conf t
+hostname SW-ACC-3
+
+
+
+
+interface  range g0/0-1
+switchport trunk  encapsulation dot1q
+switchport mode trunk
+switchport trunk native vlan 200
+switchport trunk allowed vlan 200,201,210,220,230
+no shutdown
+exit
+
+interface g0/2
+switchport mode access
+switchport access vlan 230
+no shutdown
+exit
+
+interface vlan 200
+ip address 172.16.2.8 255.255.255.0
+no shutdown
+exit
+
+ip default-gateway 172.16.2.1
+end
+
+conf t
+snmp-server community TunTelec RO 
+snmp-server group Telecom v3 auth 
+snmp-server group MYGROUP v3 auth read v1default 
+snmp-server trap-source VLAN200 
+snmp-server enable traps 
+snmp-server enable traps SLA 
+snmp-server enable traps snmp linkdown linkup 
+snmp-server enable traps ospf cisco-specific state-change nssa-trans-change
+snmp-server enable traps syslog
+snmp-server host 172.16.2.50 version 3 auth Telecom
+snmp-server user Telecom MYGROUP v3 auth md5 NewPassphrase123
+
+snmp-server view all mib-2 included
+snmp-server view all system included
+snmp-server view all interfaces included
+snmp-server enable traps
+snmp-server enable traps snmp
+snmp-server enable traps syslog
+
+conf t
+
+logging on 
+logging 172.16.2.50
+logging source-interface vlan200
+logging trap warning 
+end
+write memory
+copy running-config startup-config
+ 
+ 
+

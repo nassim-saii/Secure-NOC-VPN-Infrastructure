@@ -1,0 +1,31 @@
+
+
+
+conf t
+hostname PE1
+
+interface GigabitEthernet0/0
+ ip address 203.0.113.2 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet1/0
+ ip address203.0.113.10 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet2/0
+ ip address 203.0.113.17 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet3/0
+ ip address 203.0.113.21 255.255.255.252
+ no shutdown
+exit
+ip route 0.0.0.0 0.0.0.0 203.0.113.9
+ 
+
+
+
+end
+wr
+copy running-config startup-config
+
