@@ -24,29 +24,17 @@ This project addresses critical vulnerabilities in enterprise infrastructure by 
 
 **CategoryTools Used :**
 
-**Firewall & VPN**
+**Firewall & VPN:** pfSense, OpenVPN
 
-pfSense, OpenVPN
+**Monitoring (NOC):** Zabbix
 
-**Monitoring (NOC)**
+**IDS/IPS:** Suricata
 
-Zabbix
+**SIEM / Logging:** ELK Stack (Elasticsearch, Logstash, Kibana)
 
-**IDS/IPS**
+**Directory Services:** Windows Server (Active Directory)
 
-Suricata
-
-**SIEM / Logging**
-
-ELK Stack (Elasticsearch, Logstash, Kibana)
-
-**Directory Services**
-
-Windows Server (Active Directory)
-
-**Simulation**
-
-GNS3, VMware
+**Simulation:** GNS3, VMware
 
 🏗 Network Architecture
 -----------------------
@@ -56,7 +44,10 @@ The infrastructure is divided into two primary sites:
 1.  **Headquarters (Siège):** Features a HA (High Availability) pair of firewalls, a Core/Distribution/Access switching layers, and a dedicated Management VLAN for the NOC.
     
 2.  **Branch Office:** Connected via a secure Site-to-Site VPN tunnel, ensuring all data exchanges are encrypted and integral.
-    
+
+
+ <img src="https://github.com/nassim-saii/Secure-NOC-VPN-Infrastructure/blob/main/images/000.png"  alt="screenshot" width="Auto" height="Auto" />
+
 
 VLAN Segmentation :
 
@@ -81,7 +72,9 @@ The NOC provides real-time visibility into the health of all 12+ network devices
 *   **Visual Proof:** CPU, memory, and traffic metrics are tracked via Zabbix agents and SNMP.
     
 *   **Alerting:** Instant classification of incidents by severity levels (Critical, Warning, Information).
-    
+
+ <img src="https://github.com/nassim-saii/Secure-NOC-VPN-Infrastructure/blob/main/images/Screenshot%202025-12-25%20112033.png"  alt="screenshot" width="Auto" height="Auto" />
+
 
 ### 2\. Threat Hunting (SIEM & IDS)
 
@@ -90,18 +83,6 @@ Utilizing Suricata for multi-threaded traffic analysis and ELK for visualization
 *   **Detection:** Active monitoring of unauthorized access attempts and network anomalies.
     
 *   **Visualization:** Kibana dashboards display top hit alert types and protocol distributions.
-    
-
-🚀 How to Replicate
--------------------
-
-1.  **Network Setup:** Import the GNS3 topology file located in /configs.
-    
-2.  **Firewall:** Restore the pfsense-config.xml to your pfSense instance.
-    
-3.  **Monitoring:** Import Zabbix templates to start tracking Cisco IOS devices via SNMP.
-    
-4.  **Security:** Deploy the Suricata engine and point the output to the Logstash instance using the provided configuration.
     
 
 🎓 Author
