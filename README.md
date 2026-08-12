@@ -73,7 +73,7 @@ The NOC provides real-time visibility into the health of all 12+ network devices
     
 *   **Alerting:** Instant classification of incidents by severity levels (Critical, Warning, Information).
 
- <img src="https://github.com/nassim-saii/Secure-NOC-VPN-Infrastructure/blob/main/images/Screenshot%202025-12-25%20112033.png"  alt="screenshot" width="Auto" height="Auto" />
+ <img src="https://github.com/nassim-sai/Secure-NOC-VPN-Infrastructure/blob/main/images/Screenshot%202025-12-25%20112033.png"  alt="screenshot" width="Auto" height="Auto" />
 
 
 ### 2\. Threat Hunting (SIEM & IDS)
@@ -88,7 +88,7 @@ Utilizing Suricata for multi-threaded traffic analysis and ELK for visualization
 🎓 Author
 ---------
 
-Saii Nassim
+Sai Nassim
 
 University: TEK-UP
 
