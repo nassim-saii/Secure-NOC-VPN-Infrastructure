@@ -46,7 +46,7 @@ The infrastructure is divided into two primary sites:
 2.  **Branch Office:** Connected via a secure Site-to-Site VPN tunnel, ensuring all data exchanges are encrypted and integral.
 
 
- <img src="https://github.com/nassim-saii/Secure-NOC-VPN-Infrastructure/blob/main/images/000.png"  alt="screenshot" width="Auto" height="Auto" />
+ <img src="https://github.com/nassim-sai/Secure-NOC-VPN-Infrastructure/blob/main/images/000.png"  alt="screenshot" width="Auto" height="Auto" />
 
 
 VLAN Segmentation :
